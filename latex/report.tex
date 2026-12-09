@@ -23,7 +23,7 @@ We were given raw EEG files (EDF format) from 100 healthy and 100 epileptic subj
 
 % =====================================================================
 \section{Method}
-For a recording $\mathbf{R}$ we test $H_0$: healthy against $H_1$: epileptic with the likelihood-ratio test
+For a recording $\mathbf{R}$ we test $H_0$: healthy against $H_1$: epileptic with the likelihood-ratio test~\cite{vantrees,kay2}
 \begin{equation}
 \Lambda(\mathbf{R}) = \frac{p(\mathbf{R}\mid H_1)}{p(\mathbf{R}\mid H_0)} \;\mathop{\gtrless}_{H_0}^{H_1}\; \eta .
 \end{equation}
@@ -33,7 +33,7 @@ The threshold $\eta$ comes from the chosen criterion:
 \item \textbf{Neyman--Pearson:} $\eta$ such that $P_{FA}=\alpha$.
 \item \textbf{Minimax:} $\eta$ such that $C_M P_M = C_F P_F$.
 \end{itemize}
-Since $p(\mathbf{R}\mid H_k)$ is unknown, we reduce each recording to a few statistics $\mathbf{x}$, model $\mathbf{x}$ as Gaussian in each class with mean and covariance estimated by maximum likelihood, and use
+Since $p(\mathbf{R}\mid H_k)$ is unknown, we reduce each recording to a few statistics $\mathbf{x}$, model $\mathbf{x}$ as Gaussian in each class with mean and covariance estimated by maximum likelihood~\cite{kay1}, and use
 \begin{equation}
 \ln\Lambda(\mathbf{x}) = -\tfrac12(\mathbf{x}-\bm\mu_1)^{\top}\Sigma_1^{-1}(\mathbf{x}-\bm\mu_1) + \tfrac12(\mathbf{x}-\bm\mu_0)^{\top}\Sigma_0^{-1}(\mathbf{x}-\bm\mu_0) - \tfrac12\ln\frac{|\Sigma_1|}{|\Sigma_0|}.
 \end{equation}
@@ -131,5 +131,14 @@ All code, results and this report are available at:
 \begin{center}
 \large \textbf{\url{https://github.com/piyush-json/estimation-eeg}}
 \end{center}
+
+\begin{thebibliography}{3}
+\bibitem{vantrees}
+H.~L. Van~Trees, \emph{Detection, Estimation, and Modulation Theory, Part I}. New York: Wiley, 1968.
+\bibitem{kay1}
+S.~M. Kay, \emph{Fundamentals of Statistical Signal Processing, Vol.~I: Estimation Theory}. Prentice Hall, 1993.
+\bibitem{kay2}
+S.~M. Kay, \emph{Fundamentals of Statistical Signal Processing, Vol.~II: Detection Theory}. Prentice Hall, 1998.
+\end{thebibliography}
 
 \end{document}
