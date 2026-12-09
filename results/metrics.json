@@ -1,0 +1,695 @@
+{
+ "n_recordings": {
+  "total": 199,
+  "healthy": 99,
+  "epileptic": 100
+ },
+ "system": {
+  "healthy": {
+   "125 Hz": 86,
+   "250 Hz": 6,
+   "200 Hz": 6,
+   "500 Hz": 1
+  },
+  "epileptic": {
+   "200 Hz": 22,
+   "125 Hz": 58,
+   "256 Hz": 7,
+   "500 Hz": 8,
+   "250 Hz": 5
+  }
+ },
+ "univariate_top": [
+  {
+   "feature": "focal_slowing",
+   "family": "background",
+   "mean_H": 0.255,
+   "sd_H": 0.083,
+   "mean_E": 0.19,
+   "sd_E": 0.078,
+   "deflection_d2": 0.611,
+   "J": 0.665,
+   "auc_threshold": 0.303,
+   "auc_lo": 0.227,
+   "auc_hi": 0.367,
+   "auc_gauss_theory": 0.716,
+   "auc_lrt_loso": 0.69,
+   "auc_within_125Hz": 0.338,
+   "system_auc_in_E": 0.342
+  },
+  {
+   "feature": "log_power",
+   "family": "background",
+   "mean_H": 0.642,
+   "sd_H": 0.119,
+   "mean_E": 0.746,
+   "sd_E": 0.18,
+   "deflection_d2": 0.762,
+   "J": 0.908,
+   "auc_threshold": 0.684,
+   "auc_lo": 0.61,
+   "auc_hi": 0.756,
+   "auc_gauss_theory": 0.685,
+   "auc_lrt_loso": 0.646,
+   "auc_within_125Hz": 0.703,
+   "system_auc_in_E": 0.501
+  },
+  {
+   "feature": "abs_skew",
+   "family": "transient",
+   "mean_H": -1.519,
+   "sd_H": 0.161,
+   "mean_E": -1.363,
+   "sd_E": 0.315,
+   "deflection_d2": 0.935,
+   "J": 1.628,
+   "auc_threshold": 0.678,
+   "auc_lo": 0.595,
+   "auc_hi": 0.752,
+   "auc_gauss_theory": 0.67,
+   "auc_lrt_loso": 0.69,
+   "auc_within_125Hz": 0.601,
+   "system_auc_in_E": 0.741
+  },
+  {
+   "feature": "peak_alpha_hz",
+   "family": "background",
+   "mean_H": 9.444,
+   "sd_H": 1.425,
+   "mean_E": 8.345,
+   "sd_E": 1.783,
+   "deflection_d2": 0.596,
+   "J": 0.59,
+   "auc_threshold": 0.322,
+   "auc_lo": 0.256,
+   "auc_hi": 0.397,
+   "auc_gauss_theory": 0.685,
+   "auc_lrt_loso": 0.618,
+   "auc_within_125Hz": 0.333,
+   "system_auc_in_E": 0.359
+  },
+  {
+   "feature": "theta_alpha",
+   "family": "background",
+   "mean_H": -0.669,
+   "sd_H": 0.804,
+   "mean_E": -0.043,
+   "sd_E": 1.025,
+   "deflection_d2": 0.605,
+   "J": 0.608,
+   "auc_threshold": 0.677,
+   "auc_lo": 0.606,
+   "auc_hi": 0.743,
+   "auc_gauss_theory": 0.684,
+   "auc_lrt_loso": 0.653,
+   "auc_within_125Hz": 0.625,
+   "system_auc_in_E": 0.683
+  },
+  {
+   "feature": "rel_theta",
+   "family": "background",
+   "mean_H": -2.097,
+   "sd_H": 0.334,
+   "mean_E": -1.876,
+   "sd_E": 0.484,
+   "deflection_d2": 0.434,
+   "J": 0.607,
+   "auc_threshold": 0.643,
+   "auc_lo": 0.559,
+   "auc_hi": 0.721,
+   "auc_gauss_theory": 0.646,
+   "auc_lrt_loso": 0.627,
+   "auc_within_125Hz": 0.672,
+   "system_auc_in_E": 0.524
+  },
+  {
+   "feature": "alpha_prominence",
+   "family": "background",
+   "mean_H": 1.366,
+   "sd_H": 0.794,
+   "mean_E": 0.926,
+   "sd_E": 0.841,
+   "deflection_d2": 0.307,
+   "J": 0.297,
+   "auc_threshold": 0.358,
+   "auc_lo": 0.284,
+   "auc_hi": 0.436,
+   "auc_gauss_theory": 0.648,
+   "auc_lrt_loso": 0.63,
+   "auc_within_125Hz": 0.419,
+   "system_auc_in_E": 0.3
+  },
+  {
+   "feature": "rel_alpha",
+   "family": "background",
+   "mean_H": 0.291,
+   "sd_H": 0.156,
+   "mean_E": 0.222,
+   "sd_E": 0.162,
+   "deflection_d2": 0.194,
+   "J": 0.19,
+   "auc_threshold": 0.359,
+   "auc_lo": 0.285,
+   "auc_hi": 0.441,
+   "auc_gauss_theory": 0.62,
+   "auc_lrt_loso": 0.625,
+   "auc_within_125Hz": 0.426,
+   "system_auc_in_E": 0.287
+  },
+  {
+   "feature": "sync_theta",
+   "family": "network",
+   "mean_H": 0.387,
+   "sd_H": 0.032,
+   "mean_E": 0.402,
+   "sd_E": 0.043,
+   "deflection_d2": 0.196,
+   "J": 0.34,
+   "auc_threshold": 0.639,
+   "auc_lo": 0.557,
+   "auc_hi": 0.72,
+   "auc_gauss_theory": 0.604,
+   "auc_lrt_loso": 0.651,
+   "auc_within_125Hz": 0.606,
+   "system_auc_in_E": 0.636
+  },
+  {
+   "feature": "slow_fast",
+   "family": "background",
+   "mean_H": 0.157,
+   "sd_H": 0.715,
+   "mean_E": 0.641,
+   "sd_E": 1.054,
+   "deflection_d2": 0.459,
+   "J": 0.653,
+   "auc_threshold": 0.634,
+   "auc_lo": 0.538,
+   "auc_hi": 0.706,
+   "auc_gauss_theory": 0.648,
+   "auc_lrt_loso": 0.612,
+   "auc_within_125Hz": 0.58,
+   "system_auc_in_E": 0.668
+  },
+  {
+   "feature": "ptp_p95",
+   "family": "transient",
+   "mean_H": 2.234,
+   "sd_H": 0.165,
+   "mean_E": 2.319,
+   "sd_E": 0.189,
+   "deflection_d2": 0.262,
+   "J": 0.269,
+   "auc_threshold": 0.63,
+   "auc_lo": 0.548,
+   "auc_hi": 0.711,
+   "auc_gauss_theory": 0.632,
+   "auc_lrt_loso": 0.609,
+   "auc_within_125Hz": 0.571,
+   "system_auc_in_E": 0.692
+  },
+  {
+   "feature": "sync_alpha",
+   "family": "network",
+   "mean_H": 0.445,
+   "sd_H": 0.057,
+   "mean_E": 0.417,
+   "sd_E": 0.057,
+   "deflection_d2": 0.238,
+   "J": 0.238,
+   "auc_threshold": 0.376,
+   "auc_lo": 0.297,
+   "auc_hi": 0.446,
+   "auc_gauss_theory": 0.635,
+   "auc_lrt_loso": 0.61,
+   "auc_within_125Hz": 0.414,
+   "system_auc_in_E": 0.36
+  },
+  {
+   "feature": "sync_delta",
+   "family": "network",
+   "mean_H": 0.392,
+   "sd_H": 0.037,
+   "mean_E": 0.41,
+   "sd_E": 0.055,
+   "deflection_d2": 0.246,
+   "J": 0.541,
+   "auc_threshold": 0.62,
+   "auc_lo": 0.548,
+   "auc_hi": 0.698,
+   "auc_gauss_theory": 0.608,
+   "auc_lrt_loso": 0.606,
+   "auc_within_125Hz": 0.552,
+   "system_auc_in_E": 0.74
+  },
+  {
+   "feature": "asym_theta_max",
+   "family": "network",
+   "mean_H": -0.111,
+   "sd_H": 0.163,
+   "mean_E": -0.027,
+   "sd_E": 0.224,
+   "deflection_d2": 0.264,
+   "J": 0.409,
+   "auc_threshold": 0.613,
+   "auc_lo": 0.532,
+   "auc_hi": 0.693,
+   "auc_gauss_theory": 0.619,
+   "auc_lrt_loso": 0.549,
+   "auc_within_125Hz": 0.607,
+   "system_auc_in_E": 0.534
+  },
+  {
+   "feature": "neo_rate_g10",
+   "family": "transient",
+   "mean_H": 1.282,
+   "sd_H": 0.101,
+   "mean_E": 1.34,
+   "sd_E": 0.125,
+   "deflection_d2": 0.328,
+   "J": 0.361,
+   "auc_threshold": 0.611,
+   "auc_lo": 0.531,
+   "auc_hi": 0.686,
+   "auc_gauss_theory": 0.641,
+   "auc_lrt_loso": 0.56,
+   "auc_within_125Hz": 0.536,
+   "system_auc_in_E": 0.714
+  }
+ ],
+ "detectors": {
+  "background family (k=8)": {
+   "auc": 0.78,
+   "ci": [
+    0.712,
+    0.841
+   ],
+   "pd_at_pfa_0p1": 0.51,
+   "pd_at_pfa_0p2": 0.63
+  },
+  "transient family (k=3)": {
+   "auc": 0.734,
+   "ci": [
+    0.665,
+    0.804
+   ],
+   "pd_at_pfa_0p1": 0.36,
+   "pd_at_pfa_0p2": 0.53
+  },
+  "network family (k=8)": {
+   "auc": 0.734,
+   "ci": [
+    0.66,
+    0.804
+   ],
+   "pd_at_pfa_0p1": 0.34,
+   "pd_at_pfa_0p2": 0.56
+  },
+  "FUSED: sum of family LLRs": {
+   "auc": 0.784,
+   "ci": [
+    0.719,
+    0.846
+   ],
+   "pd_at_pfa_0p1": 0.44,
+   "pd_at_pfa_0p2": 0.64
+  },
+  "joint Gaussian LRT (k=12)": {
+   "auc": 0.78,
+   "ci": [
+    0.714,
+    0.842
+   ],
+   "pd_at_pfa_0p1": 0.46,
+   "pd_at_pfa_0p2": 0.6
+  },
+  "joint, diagonal cov (naive-Bayes, k=12)": {
+   "auc": 0.767,
+   "ci": [
+    0.697,
+    0.833
+   ],
+   "pd_at_pfa_0p1": 0.4,
+   "pd_at_pfa_0p2": 0.6
+  },
+  "joint, shared cov (linear LRT, k=12)": {
+   "auc": 0.753,
+   "ci": [
+    0.684,
+    0.82
+   ],
+   "pd_at_pfa_0p1": 0.39,
+   "pd_at_pfa_0p2": 0.54
+  },
+  "KDE naive-Bayes LRT (k=8)": {
+   "auc": 0.699,
+   "ci": [
+    0.622,
+    0.769
+   ],
+   "pd_at_pfa_0p1": 0.28,
+   "pd_at_pfa_0p2": 0.52
+  },
+  "[confound baseline] sampling-rate only": {
+   "auc": 0.644,
+   "ci": [
+    0.584,
+    0.7
+   ],
+   "pd_at_pfa_0p1": 0.32,
+   "pd_at_pfa_0p2": 0.466
+  }
+ },
+ "family_llr_correlation": [
+  [
+   1.0,
+   0.326,
+   0.517
+  ],
+  [
+   0.326,
+   1.0,
+   0.514
+  ],
+  [
+   0.517,
+   0.514,
+   1.0
+  ]
+ ],
+ "selection_frequency": {
+  "background": {
+   "aperiodic_slope": 1.0,
+   "log_power": 1.0,
+   "focal_slowing": 1.0,
+   "rel_theta": 1.0,
+   "peak_alpha_hz": 1.0,
+   "power_cv": 1.0,
+   "slow_fast": 0.99,
+   "alpha_prominence": 0.99,
+   "theta_alpha": 0.01,
+   "rel_delta": 0.01,
+   "spec_entropy": 0.01
+  },
+  "transient": {
+   "abs_skew": 1.0,
+   "kurt_maxch_med": 1.0,
+   "line_length": 0.99,
+   "neo_rate_g40": 0.01
+  },
+  "network": {
+   "sync_delta": 1.0,
+   "asym_theta_max": 1.0,
+   "asym_mean": 1.0,
+   "sync_theta": 1.0,
+   "asym_delta_max": 1.0,
+   "sync_broad": 1.0,
+   "sync_alpha": 1.0,
+   "sync_beta": 1.0
+  }
+ },
+ "k_sensitivity": {
+  "background": [
+   0.659,
+   0.709,
+   0.661,
+   0.734,
+   0.777,
+   0.78,
+   0.782,
+   0.782,
+   0.782
+  ],
+  "transient": [
+   0.69,
+   0.729,
+   0.734,
+   0.726,
+   0.726,
+   0.713,
+   0.667,
+   0.705,
+   0.696
+  ],
+  "network": [
+   0.606,
+   0.659,
+   0.65,
+   0.697,
+   0.657,
+   0.734,
+   0.723,
+   null,
+   null
+  ]
+ },
+ "k_values": [
+  1,
+  2,
+  3,
+  4,
+  6,
+  8,
+  10,
+  12,
+  15
+ ],
+ "decision_rules": {
+  "ML / MAP (eta=1, equal priors, min Pe)": {
+   "threshold": 0.0,
+   "acc": 0.704,
+   "sens": 0.56,
+   "spec": 0.848,
+   "pfa": 0.152,
+   "pd": 0.56
+  },
+  "Bayes, C_miss=5, C_FA=1": {
+   "threshold": -1.609,
+   "acc": 0.719,
+   "sens": 0.67,
+   "spec": 0.768,
+   "pfa": 0.232,
+   "pd": 0.67
+  },
+  "Bayes, priors p1=0.1 (clinic prevalence)": {
+   "threshold": 2.197,
+   "acc": 0.668,
+   "sens": 0.42,
+   "spec": 0.919,
+   "pfa": 0.081,
+   "pd": 0.42
+  },
+  "Neyman-Pearson, alpha=0.05": {
+   "acc": 0.648,
+   "sens": 0.35,
+   "spec": 0.949,
+   "pfa": 0.051,
+   "pd": 0.35
+  },
+  "Neyman-Pearson, alpha=0.1": {
+   "acc": 0.668,
+   "sens": 0.44,
+   "spec": 0.899,
+   "pfa": 0.101,
+   "pd": 0.44
+  },
+  "Neyman-Pearson, alpha=0.2": {
+   "acc": 0.719,
+   "sens": 0.64,
+   "spec": 0.798,
+   "pfa": 0.202,
+   "pd": 0.64
+  },
+  "Minimax (equalizer), C_M=1, C_F=1": {
+   "acc": 0.724,
+   "sens": 0.72,
+   "spec": 0.727,
+   "pfa": 0.273,
+   "pd": 0.72
+  },
+  "Minimax (equalizer), C_M=3, C_F=1": {
+   "acc": 0.688,
+   "sens": 0.84,
+   "spec": 0.535,
+   "pfa": 0.465,
+   "pd": 0.84
+  }
+ },
+ "oracle_best_threshold_acc (optimistic, not a valid estimate)": 0.729,
+ "calibrated_fused_auc": 0.732,
+ "map_with_reject": [
+  {
+   "alpha": 0.05,
+   "coverage": 0.121,
+   "acc_decided": 0.875,
+   "n_decided": 24
+  },
+  {
+   "alpha": 0.075,
+   "coverage": 0.121,
+   "acc_decided": 0.875,
+   "n_decided": 24
+  },
+  {
+   "alpha": 0.1,
+   "coverage": 0.126,
+   "acc_decided": 0.88,
+   "n_decided": 25
+  },
+  {
+   "alpha": 0.125,
+   "coverage": 0.136,
+   "acc_decided": 0.889,
+   "n_decided": 27
+  },
+  {
+   "alpha": 0.15,
+   "coverage": 0.146,
+   "acc_decided": 0.897,
+   "n_decided": 29
+  },
+  {
+   "alpha": 0.175,
+   "coverage": 0.161,
+   "acc_decided": 0.906,
+   "n_decided": 32
+  },
+  {
+   "alpha": 0.2,
+   "coverage": 0.176,
+   "acc_decided": 0.914,
+   "n_decided": 35
+  },
+  {
+   "alpha": 0.225,
+   "coverage": 0.191,
+   "acc_decided": 0.868,
+   "n_decided": 38
+  },
+  {
+   "alpha": 0.25,
+   "coverage": 0.397,
+   "acc_decided": 0.785,
+   "n_decided": 79
+  },
+  {
+   "alpha": 0.275,
+   "coverage": 0.487,
+   "acc_decided": 0.773,
+   "n_decided": 97
+  },
+  {
+   "alpha": 0.3,
+   "coverage": 0.538,
+   "acc_decided": 0.738,
+   "n_decided": 107
+  },
+  {
+   "alpha": 0.325,
+   "coverage": 0.603,
+   "acc_decided": 0.742,
+   "n_decided": 120
+  },
+  {
+   "alpha": 0.35,
+   "coverage": 0.698,
+   "acc_decided": 0.719,
+   "n_decided": 139
+  },
+  {
+   "alpha": 0.375,
+   "coverage": 0.764,
+   "acc_decided": 0.737,
+   "n_decided": 152
+  },
+  {
+   "alpha": 0.4,
+   "coverage": 0.844,
+   "acc_decided": 0.732,
+   "n_decided": 168
+  },
+  {
+   "alpha": 0.425,
+   "coverage": 0.874,
+   "acc_decided": 0.713,
+   "n_decided": 174
+  },
+  {
+   "alpha": 0.45,
+   "coverage": 0.925,
+   "acc_decided": 0.723,
+   "n_decided": 184
+  },
+  {
+   "alpha": 0.475,
+   "coverage": 0.955,
+   "acc_decided": 0.711,
+   "n_decided": 190
+  },
+  {
+   "alpha": 0.5,
+   "coverage": 1.0,
+   "acc_decided": 0.693,
+   "n_decided": 199
+  }
+ ],
+ "within_125Hz_only": {
+  "n_healthy": 86,
+  "n_epileptic": 58,
+  "fused_auc": 0.777,
+  "ci": [
+   0.699,
+   0.848
+  ],
+  "family_auc": {
+   "background": 0.753,
+   "transient": 0.615,
+   "network": 0.72
+  },
+  "ml_rule": {
+   "threshold": 0.0,
+   "acc": 0.7083333333333334,
+   "sens": 0.5344827586206896,
+   "spec": 0.8255813953488372,
+   "pfa": 0.17441860465116277,
+   "pd": 0.5344827586206896
+  }
+ },
+ "fused_score_system_auc_within_epileptic": 0.736,
+ "fused_score_system_auc_within_healthy": 0.767,
+ "fused_auc_restricted_to_125Hz_test": 0.755,
+ "whittle_lrt_auc": 0.653,
+ "epoch_study": {
+  "per_epoch_llr_mean": [
+   -0.907,
+   0.663
+  ],
+  "per_epoch_llr_var": [
+   2.275,
+   11.842
+  ],
+  "between_subject_var": [
+   0.451,
+   9.689
+  ],
+  "within_subject_var": [
+   1.873,
+   3.907
+  ],
+  "icc": [
+   0.194,
+   0.713
+  ],
+  "auc_empirical": {
+   "1": 0.676,
+   "2": 0.699,
+   "5": 0.722,
+   "10": 0.73,
+   "20": 0.739,
+   "50": 0.743,
+   "100": 0.747,
+   "200": 0.747
+  },
+  "auc_iid_theory_at_300": 1.0,
+  "auc_random_effects_limit": 0.689
+ }
+}

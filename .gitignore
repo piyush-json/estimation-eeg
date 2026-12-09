@@ -1,0 +1,23 @@
+# Large intermediate features (regenerate with eeg/features.py)
+results/feat/
+
+# Files that contain recording / patient identifiers -- keep out of version control
+results/inventory.csv
+results/feat_log.txt
+results/subjects*.npz
+results/scores.npz
+
+# Python
+__pycache__/
+*.pyc
+
+# LaTeX build artifacts
+latex/*.aux
+latex/*.log
+latex/*.out
+latex/*.toc
+latex/missfont.log
+latex/build.log
+
+# OS
+.DS_Store

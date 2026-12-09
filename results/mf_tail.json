@@ -1,0 +1,34 @@
+{
+ "gamma=4": {
+  "theory": 6.334248366623973e-05,
+  "healthy": 0.0028804912280701754,
+  "epileptic": 0.0049428771929824564,
+  "ratio_healthy_over_theory": 45.47487028212977
+ },
+ "gamma=5": {
+  "theory": 5.733031437583869e-07,
+  "healthy": 0.0012320701754385964,
+  "epileptic": 0.0023886315789473683,
+  "ratio_healthy_over_theory": 2149.0727704047627
+ },
+ "gamma=6": {
+  "theory": 1.9731752900753887e-09,
+  "healthy": 0.0006937543859649123,
+  "epileptic": 0.0013903859649122808,
+  "ratio_healthy_over_theory": 351592.8815115083
+ },
+ "gamma=7": {
+  "theory": 2.55962508777167e-12,
+  "healthy": 0.00044189473684210526,
+  "epileptic": 0.0008904561403508772,
+  "ratio_healthy_over_theory": 172640414.78309038
+ },
+ "gamma_for_PFA=0.0001": {
+  "gaussian": 3.890591886413094,
+  "empirical_healthy": ">10 (never reached)"
+ },
+ "gamma_for_PFA=1e-05": {
+  "gaussian": 4.417173413469023,
+  "empirical_healthy": ">10 (never reached)"
+ }
+}

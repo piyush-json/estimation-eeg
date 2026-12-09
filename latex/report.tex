@@ -1,0 +1,128 @@
+\documentclass[journal,onecolumn,11pt]{IEEEtran}
+\usepackage{amsmath,amssymb,bm}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figs/}}
+
+\begin{document}
+
+\title{Detecting Epilepsy in Clinical EEG\\ with Detection and Estimation Theory}
+\author{Piyush~Panpaliya~(B23279)\quad and\quad Shivam~(B23293)}
+\maketitle
+
+\begin{abstract}
+We classify clinical EEG recordings as healthy or epileptic without any learning algorithm. Each recording is reduced to a few statistics, their class densities are estimated by maximum likelihood, and a likelihood-ratio test makes the decision. On 199 recordings the detector reaches an AUC of 0.78 and 72\% accuracy.
+\end{abstract}
+
+% =====================================================================
+\section{Introduction}
+We were given raw EEG files (EDF format) from 100 healthy and 100 epileptic subjects. The task was to organise the data, analyse it with the methods from class, and build a classifier using detection methods only. Estimating probability distributions from data is allowed; learning algorithms are not.
+
+% =====================================================================
+\section{Method}
+For a recording $\mathbf{R}$ we test $H_0$: healthy against $H_1$: epileptic with the likelihood-ratio test
+\begin{equation}
+\Lambda(\mathbf{R}) = \frac{p(\mathbf{R}\mid H_1)}{p(\mathbf{R}\mid H_0)} \;\mathop{\gtrless}_{H_0}^{H_1}\; \eta .
+\end{equation}
+The threshold $\eta$ comes from the chosen criterion:
+\begin{itemize}
+\item \textbf{Bayes:} $\eta = p_0(C_{10}-C_{00})/\big(p_1(C_{01}-C_{11})\big)$; equal priors and costs give $\eta=1$ (ML/MAP).
+\item \textbf{Neyman--Pearson:} $\eta$ such that $P_{FA}=\alpha$.
+\item \textbf{Minimax:} $\eta$ such that $C_M P_M = C_F P_F$.
+\end{itemize}
+Since $p(\mathbf{R}\mid H_k)$ is unknown, we reduce each recording to a few statistics $\mathbf{x}$, model $\mathbf{x}$ as Gaussian in each class with mean and covariance estimated by maximum likelihood, and use
+\begin{equation}
+\ln\Lambda(\mathbf{x}) = -\tfrac12(\mathbf{x}-\bm\mu_1)^{\top}\Sigma_1^{-1}(\mathbf{x}-\bm\mu_1) + \tfrac12(\mathbf{x}-\bm\mu_0)^{\top}\Sigma_0^{-1}(\mathbf{x}-\bm\mu_0) - \tfrac12\ln\frac{|\Sigma_1|}{|\Sigma_0|}.
+\end{equation}
+
+\textbf{Testing.} Each recording is scored using densities and thresholds estimated from all the other recordings only (leave-one-out).
+
+% =====================================================================
+\section{Data and Preprocessing}
+The data has two folders, \texttt{healthy/} and \texttt{epileptic/}, with 100 EDF files each and 19 EEG channels per file. One healthy file is only 2\,s long and was dropped, leaving 99 healthy and 100 epileptic recordings.
+
+Every file is processed the same way:
+\begin{enumerate}
+\item Take the same 20-minute window (minutes 1--21).
+\item Resample to 125\,Hz and band-pass filter 0.5--40\,Hz.
+\item Replace broken electrodes by the average of their neighbours; re-reference to the common average.
+\item Cut into 4-second epochs and drop epochs that are flat or larger than 500\,$\mu$V.
+\end{enumerate}
+Resampling matters: most healthy files were recorded at 125\,Hz but many epileptic files at 200--500\,Hz, and the detector must not learn the machine instead of the disease.
+
+% =====================================================================
+\section{Features}
+For each recording we compute statistics in three groups, taking the median over its epochs:
+\begin{itemize}
+\item \textbf{Background:} power in the $\delta,\theta,\alpha,\beta$ bands, $\theta/\alpha$ ratio, peak alpha frequency, total power.
+\item \textbf{Transient:} skewness, kurtosis, line length, spike counts.
+\item \textbf{Network:} left--right asymmetry, correlation between channels.
+\end{itemize}
+In each group we keep the statistics whose two class densities differ most (largest J-divergence, which equals the deflection coefficient $d^2$ for equal variances). Fig.~\ref{fig:dens} shows the strongest ones: epileptic recordings are slower (more $\theta$, less $\alpha$, peak alpha 8.3 vs 9.4\,Hz), but the classes overlap heavily. The Gaussian LRT is applied in each group and the three log-likelihood ratios are added.
+
+\begin{figure}[!h]
+\centering
+\includegraphics[width=\linewidth]{densities.png}
+\caption{Estimated class densities of the strongest statistics (histograms and Gaussian fits). Blue: healthy, red: epileptic.}
+\label{fig:dens}
+\end{figure}
+
+% =====================================================================
+\section{Results}
+
+\begin{table}[!h]
+\centering
+\caption{Detector performance (leave-one-out).}
+\label{tab:det}
+\begin{tabular}{lc}
+\toprule
+Detector & AUC\\
+\midrule
+Background group & 0.780\\
+Transient group & 0.734\\
+Network group & 0.734\\
+\textbf{All groups combined} & \textbf{0.784}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!h]
+\centering
+\caption{Decision rules on the combined detector.}
+\label{tab:rules}
+\begin{tabular}{lccc}
+\toprule
+Rule & Accuracy & Sensitivity & Specificity\\
+\midrule
+ML / MAP ($\eta=1$) & 70.4\% & 0.56 & 0.85\\
+Bayes, miss cost $=5\times$ false-alarm cost & 71.9\% & 0.67 & 0.77\\
+Neyman--Pearson, $\alpha=0.10$ & 66.8\% & 0.44 & 0.90\\
+\textbf{Minimax, equal costs} & \textbf{72.4\%} & \textbf{0.72} & \textbf{0.73}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!h]
+\centering
+\includegraphics[width=\linewidth]{roc.png}
+\caption{Left: ROC curves with the operating points of the decision rules. Right: accuracy when the detector may refuse to decide on uncertain recordings.}
+\label{fig:roc}
+\end{figure}
+
+The combined detector reaches AUC 0.784 (Table~\ref{tab:det}). Each decision rule picks a different point on the ROC curve (Table~\ref{tab:rules}, Fig.~\ref{fig:roc}); minimax gives the best accuracy, 72.4\%, and the Neyman--Pearson rule keeps the false-alarm rate at its target of 0.10. Using only recordings from the 125\,Hz machine gives almost the same AUC (0.777), so the detector is not relying on the recording machine.
+
+\textbf{Observations.}
+\begin{itemize}
+\item Real EEG noise is not Gaussian: a spike matched filter gives far more false alarms than the formula $2Q(\gamma)$ predicts, so thresholds must be set from the data.
+\item Longer recordings help only a little, because patients differ from each other more than one patient's epochs differ.
+\item The median over epochs (minimum absolute error estimate) works better than the mean (MMSE estimate), AUC 0.784 vs 0.766, because it ignores artifact epochs.
+\end{itemize}
+
+% =====================================================================
+\section{Conclusion}
+A likelihood-ratio test on Gaussian class densities, estimated by maximum likelihood from three groups of EEG statistics, separates epileptic from healthy recordings with AUC 0.78 and 72\% accuracy using the minimax rule.
+
+\end{document}
